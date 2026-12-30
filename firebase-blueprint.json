@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "BrowserSession": {
+      "title": "BrowserSession",
+      "description": "User browser state snapshot including tabs, bookmarks, history and settings",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Identifier of the user or guest session"
+        },
+        "tabs": {
+          "type": "array",
+          "description": "Active and saved browser tabs"
+        },
+        "videoBookmarks": {
+          "type": "array",
+          "description": "Persisted video bookmarks with animated previews"
+        },
+        "linkBookmarks": {
+          "type": "array",
+          "description": "Persisted link bookmarks"
+        },
+        "bookmarkFolders": {
+          "type": "array",
+          "description": "Custom bookmark organization folders"
+        },
+        "history": {
+          "type": "array",
+          "description": "Browsing history records"
+        },
+        "settings": {
+          "type": "object",
+          "description": "Browser user preferences and configuration"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Timestamp of the last session state update"
+        }
+      },
+      "required": ["tabs", "videoBookmarks", "linkBookmarks", "updatedAt"]
+    },
+    "VideoBookmark": {
+      "title": "VideoBookmark",
+      "description": "Individual video bookmark entity with dynamic preview metadata",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "channelOrAuthor": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "previewGifUrl": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "type", "url", "title", "thumbnailUrl", "createdAt"]
+    },
+    "LinkBookmark": {
+      "title": "LinkBookmark",
+      "description": "Individual saved link bookmark entity",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "userEmail": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "folderId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "url", "title", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/browser_sessions/{sessionId}": {
+      "schema": "BrowserSession",
+      "description": "Collection storing full browser state per user or session"
+    },
+    "/video_bookmarks/{bookmarkId}": {
+      "schema": "VideoBookmark",
+      "description": "Individual video bookmarks with high fidelity metadata"
+    },
+    "/link_bookmarks/{bookmarkId}": {
+      "schema": "LinkBookmark",
+      "description": "Individual link bookmarks persisted per user or session"
+    }
+  }
+}

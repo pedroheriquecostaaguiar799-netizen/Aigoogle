@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerResource() {
+      return isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        (request.auth.token.email_verified == true && resource.data.userEmail == request.auth.token.email)
+      );
+    }
+
+    // Browser sessions persistence (allows authenticated users and guest sessions)
+    match /browser_sessions/{sessionId} {
+      allow get: if isValidId(sessionId);
+      allow list: if isOwnerResource();
+      allow create, update: if isValidId(sessionId);
+      allow delete: if isValidId(sessionId) && (
+        (isSignedIn() && request.auth.uid == sessionId.replace('user_', '')) ||
+        sessionId == 'guest_browser_session'
+      );
+    }
+
+    // Individual video bookmarks collection
+    match /video_bookmarks/{bookmarkId} {
+      allow get: if isValidId(bookmarkId);
+      allow list: if isOwnerResource();
+      allow create, update, delete: if isValidId(bookmarkId);
+    }
+
+    // Individual link bookmarks collection
+    match /link_bookmarks/{bookmarkId} {
+      allow get: if isValidId(bookmarkId);
+      allow list: if isOwnerResource();
+      allow create, update, delete: if isValidId(bookmarkId);
+    }
+  }
+}

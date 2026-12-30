@@ -1,0 +1,7 @@
+{
+  "name": "OmniBrowse Pro",
+  "description": "Navegador web avançado com Google Search, abas inteligentes, bloqueador de anúncios nativo, histórico categorizado e cofre de favoritos com capas animadas e GIFs.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
